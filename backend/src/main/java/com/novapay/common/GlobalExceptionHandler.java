@@ -46,6 +46,13 @@ public class GlobalExceptionHandler {
                 "LEDGER_MIN_ENTRIES", "LEDGER_INVALID_AMOUNT", "LEDGER_IMBALANCE",
                 "TX_ALREADY_REVERSED" ->
                 ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body(400, ex.getMessage(), null));
+            case "SAME_ACCOUNT", "INVALID_AMOUNT", "SAME_USER_USE_INTERNAL",
+                "RECIPIENT_INACTIVE", "USE_TRANSFER_API", "INSUFFICIENT_FUNDS" ->
+                ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body(400, ex.getMessage(), null));
+            case "RECIPIENT_NOT_FOUND" ->
+                ResponseEntity.status(HttpStatus.NOT_FOUND).body(body(404, ex.getMessage(), null));
+            case "USER_NOT_FOUND" ->
+                ResponseEntity.status(HttpStatus.NOT_FOUND).body(body(404, ex.getMessage(), null));
             default ->
                 ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body(400, ex.getMessage(), null));
         };

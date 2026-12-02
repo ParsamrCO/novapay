@@ -30,8 +30,11 @@ public class LedgerController {
     public ResponseEntity<TransactionResponse> post(
             Authentication auth,
             @Valid @RequestBody CreateTransactionRequest req) {
+        if (req.type() == TransactionType.TRANSFER_INTERNAL
+            || req.type() == TransactionType.TRANSFER_EXTERNAL) {
+                throw new IllegalStateException("USE_TRANSFER_API");
+        }
         UUID userId = (UUID) auth.getPrincipal();
-
         List<LedgerService.EntrySpec> specs = req.entries().stream()
             .map(e -> new LedgerService.EntrySpec(
                 e.accountId(),
